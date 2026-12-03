@@ -1,0 +1,37 @@
+version: '3.9'
+services:
+  auth-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: authdb
+      POSTGRES_USER: authuser
+      POSTGRES_PASSWORD: authpass
+    volumes: [auth-data:/var/lib/postgresql/data]
+
+  catalog-db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: catalogdb
+      POSTGRES_USER: cataloguser
+      POSTGRES_PASSWORD: catalogpass
+    volumes: [catalog-data:/var/lib/postgresql/data]
+
+  auth-service:
+    build: ./auth-service
+    ports: ["8001:8000"]
+    environment:
+      DATABASE_URL: postgres://authuser:authpass@auth-db:5432/authdb
+      JWT_SECRET: dev-secret-change-in-prod
+    depends_on: [auth-db]
+
+  catalog-service:
+    build: ./catalog-service
+    ports: ["8002:8000"]
+    environment:
+      DATABASE_URL: postgres://cataloguser:catalogpass@catalog-db:5432/catalogdb
+      AUTH_SERVICE_URL: http://auth-service:8000
+    depends_on: [catalog-db, auth-service]
+
+volumes:
+  auth-data:
+  catalog-data:
