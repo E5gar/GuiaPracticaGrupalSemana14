@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle | SecurityWanka</title>
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/detalle.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="marca" href="index.html">
+        <span class="marca__logos">
+          <img src="assets/img/icon-uncp.png" alt="Lorem ipsum dolor">
+          <img src="assets/img/icon-fis.png" alt="Lorem ipsum dolor">
+        </span>
+        <span>SecurityWanka</span>
+      </a>
+      <nav class="barra__enlaces" aria-label="Principal">
+        <a class="barra__enlace" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span class="barra__texto">Panel</span></a>
+        <a class="barra__enlace" href="estado.html"><i data-lucide="activity"></i><span class="barra__texto">Estado</span></a>
+        <button class="boton boton--suave boton--icono tema-toggle" type="button" data-tema-toggle aria-label="Cambiar tema">
+          <i data-lucide="moon" class="icono-luna"></i>
+          <i data-lucide="sun" class="icono-sol"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor pagina">
+    <p><a href="dashboard.html">Volver al panel</a></p>
+    <div class="vacio" id="error" hidden><i data-lucide="cloud-off"></i><p id="error-texto"></p></div>
+    <article class="tarjeta ficha" id="ficha" hidden>
+      <p class="texto-mono" id="cve"></p>
+      <h1 id="titulo"></h1>
+      <div class="ficha__marcas"><span class="insignia" id="severidad"></span><span class="insignia" id="insignia-estado"></span></div>
+      <dl class="ficha__datos">
+        <div><dt>CVSS</dt><dd id="cvss"></dd></div>
+        <div><dt>Sistema afectado</dt><dd id="sistema"></dd></div>
+        <div><dt>Publicada</dt><dd id="fecha"></dd></div>
+      </dl>
+      <h3>Descripción</h3><p id="descripcion"></p>
+      <h3>Mitigación</h3><p id="mitigacion"></p>
+      <div class="campo">
+        <label class="campo__etiqueta" for="estado">Estado</label>
+        <select class="selector" id="estado">
+          <option value="abierta">Abierta</option>
+          <option value="mitigando">Mitigando</option>
+          <option value="mitigada">Mitigada</option>
+        </select>
+      </div>
+      <div><button class="boton boton--acento" type="button" id="guardar"><i data-lucide="save"></i><span>Guardar estado</span></button></div>
+      <p class="texto-chico texto-tenue texto-mono" id="traza"></p>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <p>Universidad Nacional del Centro del Perú · Facultad de Ingeniería de Sistemas · IS093A</p>
+      <p>SecurityWanka · Semana 14</p>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/detalle.js"></script>
+</body>
+</html>

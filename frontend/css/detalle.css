@@ -1,0 +1,6 @@
+.pagina { display: grid; gap: var(--e6); padding-top: var(--e7); padding-bottom: var(--e9); }
+.ficha { display: grid; gap: var(--e4); }
+.ficha[hidden] { display: none; }
+.ficha__marcas { display: flex; gap: var(--e2); }
+.ficha__datos { display: grid; gap: var(--e4); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.ficha__datos dd { margin: 0; }
