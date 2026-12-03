@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso | SecurityWanka</title>
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <a class="saltar" href="#formulario-acceso">Saltar al formulario</a>
+
+  <main class="acceso">
+    <section class="acceso__vitrina">
+      <img class="acceso__foto" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=70" alt="Lorem ipsum dolor">
+      <div class="acceso__velo"></div>
+
+      <div class="acceso__texto">
+        <a class="acceso__marca" href="index.html">
+          <i data-lucide="shield-half"></i>
+          <span>SecurityWanka</span>
+        </a>
+
+        <div>
+          <h1 class="acceso__titulo">Cada fallo tiene nombre, dueño y fecha de cierre.</h1>
+          <p class="acceso__resumen">Directorio privado de vulnerabilidades del equipo Blue Team. Solo entran analistas autorizados y cada consulta deja rastro.</p>
+        </div>
+
+        <div class="traza" aria-hidden="true">
+          <div class="traza__cabecera">
+            <span class="punto punto--vivo"></span>
+            <span>traza de peticiones</span>
+          </div>
+          <ul>
+            <li class="traza__fila" style="--orden:1"><span class="traza__id">9c41e7</span><span>POST /api/login/</span><span class="traza__codigo traza__codigo--ok">200</span></li>
+            <li class="traza__fila" style="--orden:2"><span class="traza__id">52ab08</span><span>GET /api/vulnerabilidades/</span><span class="traza__codigo traza__codigo--ok">200</span></li>
+            <li class="traza__fila" style="--orden:3"><span class="traza__id">e07d33</span><span>GET /api/vulnerabilidades/</span><span class="traza__codigo traza__codigo--no">401</span></li>
+            <li class="traza__fila" style="--orden:4"><span class="traza__id">3f19cc</span><span>PATCH /api/vulnerabilidades/7/</span><span class="traza__codigo traza__codigo--ok">200</span></li>
+            <li class="traza__fila" style="--orden:5"><span class="traza__id">b8820a</span><span>GET /health/</span><span class="traza__codigo traza__codigo--ok">200</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="acceso__panel">
+      <div class="acceso__cabecera">
+        <div class="acceso__logos">
+          <img src="assets/img/icon-uncp.png" alt="Lorem ipsum dolor">
+          <img src="assets/img/icon-fis.png" alt="Lorem ipsum dolor">
+        </div>
+        <button class="boton boton--suave boton--icono tema-toggle" type="button" data-tema-toggle aria-label="Lorem ipsum dolor">
+          <i data-lucide="moon" class="icono-luna"></i>
+          <i data-lucide="sun" class="icono-sol"></i>
+        </button>
+      </div>
+
+      <div class="acceso__caja">
+        <form class="formulario pila" id="formulario-acceso" novalidate>
+          <div>
+            <h2 class="formulario__titulo">Acceso de analistas</h2>
+            <p class="texto-suave">Ingresa con la cuenta que te asignó el equipo de seguridad.</p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="usuario">Usuario</label>
+            <div class="campo__caja">
+              <span class="campo__icono"><i data-lucide="user-round"></i></span>
+              <input class="entrada" id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="analista">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="clave">Clave</label>
+            <div class="campo__caja">
+              <span class="campo__icono"><i data-lucide="key-round"></i></span>
+              <input class="entrada entrada--clave" id="clave" name="clave" type="password" autocomplete="current-password" placeholder="Tu clave">
+              <button class="ver-clave" id="ver-clave" type="button" aria-pressed="false" aria-label="Mostrar clave">
+                <i data-lucide="eye" class="ojo-abierto"></i>
+                <i data-lucide="eye-off" class="ojo-cerrado"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mensaje" id="mensaje" role="alert" hidden>
+            <i data-lucide="octagon-alert"></i>
+            <div>
+              <p id="mensaje-texto"></p>
+              <p class="mensaje__traza" id="mensaje-traza"></p>
+            </div>
+          </div>
+
+          <button class="boton boton--grande" id="enviar" type="submit">
+            <span id="enviar-texto">Entrar al directorio</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+
+          <p class="formulario__nota texto-chico texto-tenue">
+            <i data-lucide="fingerprint"></i>
+            <span>Cada petición viaja con un identificador de traza propio.</span>
+          </p>
+        </form>
+
+        <a class="acceso__volver" href="index.html">
+          <i data-lucide="arrow-left"></i>
+          <span>Volver al inicio</span>
+        </a>
+      </div>
+
+      <p class="acceso__pie texto-chico texto-tenue">Universidad Nacional del Centro del Perú · Facultad de Ingeniería de Sistemas</p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

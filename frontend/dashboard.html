@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | SecurityWanka</title>
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="marca" href="dashboard.html">
+        <span class="marca__logos">
+          <img src="assets/img/icon-uncp.png" alt="Lorem ipsum dolor">
+          <img src="assets/img/icon-fis.png" alt="Lorem ipsum dolor">
+        </span>
+        <span>SecurityWanka</span>
+      </a>
+
+      <nav class="barra__enlaces" aria-label="Principal">
+        <a class="barra__enlace" href="dashboard.html" aria-current="page">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="barra__texto">Panel</span>
+        </a>
+        <a class="barra__enlace" href="estado.html">
+          <i data-lucide="activity"></i>
+          <span class="barra__texto">Estado</span>
+        </a>
+        <button class="boton boton--suave boton--icono tema-toggle" type="button" data-tema-toggle aria-label="Lorem ipsum dolor">
+          <i data-lucide="moon" class="icono-luna"></i>
+          <i data-lucide="sun" class="icono-sol"></i>
+        </button>
+        <button class="boton boton--borde boton--chico" type="button" id="salir">
+          <i data-lucide="log-out"></i>
+          <span class="barra__texto">Salir</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor panel" id="contenido">
+    <section class="panel__cabecera">
+      <div>
+        <p class="texto-chico texto-tenue texto-mono" id="fecha-hoy"></p>
+        <h1 class="panel__titulo">Panel de exposición</h1>
+        <p class="texto-grande texto-suave" id="saludo"></p>
+      </div>
+
+      <div class="panel__sesion">
+        <i data-lucide="user-round"></i>
+        <span id="usuario-nombre">Sesión</span>
+        <span class="insignia" id="usuario-rol"></span>
+        <span class="panel__reloj" title="Tiempo restante del token">
+          <i data-lucide="timer"></i>
+          <span id="sesion-restante">--:--</span>
+        </span>
+      </div>
+    </section>
+
+    <section class="resumen" aria-label="Resumen de exposición">
+      <article class="tarjeta tarjeta--tinta resumen__principal">
+        <div>
+          <p class="texto-chico resumen__etiqueta">Pendientes de mitigar</p>
+          <p class="resumen__cifra" id="cifra-pendientes">--</p>
+          <p class="texto-chico resumen__etiqueta" id="total-registros"></p>
+        </div>
+
+        <div class="pila">
+          <div class="termometro" role="img" aria-label="Pendientes por severidad">
+            <span id="tramo-critica" class="termometro__critica"></span>
+            <span id="tramo-alta" class="termometro__alta"></span>
+            <span id="tramo-media" class="termometro__media"></span>
+            <span id="tramo-baja" class="termometro__baja"></span>
+          </div>
+          <ul class="leyenda">
+            <li><span class="leyenda__punto termometro__critica"></span><span>Críticas</span><strong id="cuenta-critica">0</strong></li>
+            <li><span class="leyenda__punto termometro__alta"></span><span>Altas</span><strong id="cuenta-alta">0</strong></li>
+            <li><span class="leyenda__punto termometro__media"></span><span>Medias</span><strong id="cuenta-media">0</strong></li>
+            <li><span class="leyenda__punto termometro__baja"></span><span>Bajas</span><strong id="cuenta-baja">0</strong></li>
+          </ul>
+        </div>
+
+        <div class="pila">
+          <div class="fila fila--entre">
+            <span class="texto-chico resumen__etiqueta">Cierre acumulado</span>
+            <strong id="pct-mitigadas">0%</strong>
+          </div>
+          <div class="barra-nivel barra-nivel--clara"><span id="barra-mitigadas" style="width:0%"></span></div>
+        </div>
+      </article>
+
+      <article class="tarjeta resumen__dato">
+        <span class="resumen__icono resumen__icono--critica"><i data-lucide="octagon-alert"></i></span>
+        <div class="metrica">
+          <span class="metrica__valor" id="dato-criticas">--</span>
+          <span class="metrica__nombre">Críticas sin cerrar</span>
+        </div>
+      </article>
+
+      <article class="tarjeta resumen__dato">
+        <span class="resumen__icono resumen__icono--mitigando"><i data-lucide="wrench"></i></span>
+        <div class="metrica">
+          <span class="metrica__valor" id="dato-mitigando">--</span>
+          <span class="metrica__nombre">En mitigación</span>
+        </div>
+      </article>
+
+      <article class="tarjeta resumen__cola">
+        <div class="fila fila--entre">
+          <h3>Cola de cierre prioritaria</h3>
+          <i data-lucide="list-ordered"></i>
+        </div>
+        <div class="cola" id="cola"></div>
+      </article>
+    </section>
+
+    <section class="directorio" aria-labelledby="titulo-directorio">
+      <div class="fila fila--entre fila--envuelta">
+        <div>
+          <h2 id="titulo-directorio">Directorio</h2>
+          <p class="texto-chico texto-tenue" id="contador">Cargando registros</p>
+        </div>
+        <p class="texto-chico texto-tenue texto-mono">
+          <i data-lucide="fingerprint" class="icono-linea"></i>
+          traza <span id="traza" title="">sin consultas</span>
+        </p>
+      </div>
+
+      <form class="filtros" id="filtros" role="search">
+        <div class="campo">
+          <label class="campo__etiqueta" for="q">Buscar</label>
+          <div class="campo__caja">
+            <span class="campo__icono"><i data-lucide="search"></i></span>
+            <input class="entrada" id="q" name="q" type="search" autocomplete="off" placeholder="CVE, título o sistema">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="severidad">Severidad</label>
+          <select class="selector" id="severidad" name="severidad">
+            <option value="">Todas</option>
+            <option value="critica">Crítica</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="estado">Estado</label>
+          <select class="selector" id="estado" name="estado">
+            <option value="">Todos</option>
+            <option value="abierta">Abierta</option>
+            <option value="mitigando">Mitigando</option>
+            <option value="mitigada">Mitigada</option>
+          </select>
+        </div>
+
+        <button class="boton boton--borde" type="reset">
+          <i data-lucide="eraser"></i>
+          <span>Limpiar</span>
+        </button>
+      </form>
+
+      <div class="tabla-caja">
+        <table class="tabla tabla--directorio">
+          <thead>
+            <tr>
+              <th scope="col">CVE</th>
+              <th scope="col">Vulnerabilidad</th>
+              <th scope="col">Severidad</th>
+              <th scope="col">CVSS</th>
+              <th scope="col">Sistema afectado</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Publicada</th>
+            </tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+
+      <div class="vacio" id="vacio" hidden>
+        <i data-lucide="search-x"></i>
+        <p>Ningún registro coincide con los filtros actuales.</p>
+      </div>
+
+      <div class="vacio" id="error" hidden>
+        <i data-lucide="cloud-off"></i>
+        <p id="error-texto"></p>
+        <button class="boton boton--borde boton--chico" type="button" id="reintentar">
+          <i data-lucide="refresh-cw"></i>
+          <span>Reintentar</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <div class="pie__logos">
+        <img src="assets/img/icon-uncp.png" alt="Lorem ipsum dolor">
+        <img src="assets/img/icon-fis.png" alt="Lorem ipsum dolor">
+      </div>
+      <p>Universidad Nacional del Centro del Perú · Facultad de Ingeniería de Sistemas · IS093A Desarrollo de Aplicaciones Web</p>
+      <p>SecurityWanka · Semana 14</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
