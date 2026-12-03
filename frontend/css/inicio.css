@@ -1,0 +1,4 @@
+.pagina { display: grid; gap: var(--e6); padding-top: var(--e7); padding-bottom: var(--e9); }
+.portada { display: grid; gap: var(--e5); max-width: 720px; }
+.rejilla { display: grid; gap: var(--e5); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.rejilla .tarjeta { display: grid; gap: var(--e3); }
