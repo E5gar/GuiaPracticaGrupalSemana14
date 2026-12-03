@@ -23,3 +23,24 @@ flowchart LR
 - Imágenes multi-stage con usuario sin root (UID 10001).
 - Configuración en ConfigMap y credenciales en Secret. Los valores del repositorio son solo de desarrollo.
 - Consistencia: cada servicio es transaccional en su propia base. Un usuario desactivado conserva su token hasta que vence (1 hora).
+
+## Ejecución con Docker Compose
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d --build
+docker compose ps
+```
+
+## Despliegue en Minikube
+
+```powershell
+minikube start --driver=docker
+minikube addons enable ingress
+docker compose build
+minikube image load auth-service:latest
+minikube image load catalog-service:latest
+kubectl apply -f k8s/
+kubectl get pods,svc,ingress
+kubectl scale deployment auth-deploy catalog-deploy --replicas=3
+```
