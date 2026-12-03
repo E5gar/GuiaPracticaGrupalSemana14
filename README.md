@@ -59,3 +59,14 @@ kubectl scale deployment auth-deploy catalog-deploy --replicas=3
 Códigos: 401 token ausente o vencido, 403 token inválido, 429 límite con Retry-After, 503 dependencia caída.
 
 Límites: 10 intentos de login por minuto por origen y 120 peticiones por minuto por usuario en el catálogo. El contador vive en la memoria de cada proceso, no es global entre réplicas.
+
+## Reflexión técnica
+
+### ¿Cuándo justifica un monolito o microservicios?
+Un monolito conviene con un equipo pequeño y un dominio poco separado: se despliega y depura con menos esfuerzo. Los microservicios se justifican cuando hay contextos claros, equipos independientes o necesidades de escalado distintas, y se acepta el costo en red, consistencia y observabilidad.
+
+### ¿Qué falla primero si se omite readinessProbe?
+Kubernetes envía tráfico apenas arranca el contenedor, aunque Django o la base no estén listos. Lo primero que se ve son peticiones con error durante despliegues y escalados.
+
+### ¿Cómo escala Kubernetes sin downtime?
+El Deployment crea réplicas nuevas y el Service solo les envía tráfico cuando pasan la readinessProbe. En actualizaciones usamos maxSurge 1 y maxUnavailable 0, de modo que no se retira un pod antes de tener su reemplazo listo.
