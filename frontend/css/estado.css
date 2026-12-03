@@ -1,0 +1,4 @@
+.pagina { display: grid; gap: var(--e6); padding-top: var(--e7); padding-bottom: var(--e9); }
+.servicios { display: grid; gap: var(--e5); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.servicio { display: grid; gap: var(--e3); }
+.servicio__cuerpo { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estado | SecurityWanka</title>
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/estado.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor barra__interior">
+      <a class="marca" href="index.html">
+        <span class="marca__logos">
+          <img src="assets/img/icon-uncp.png" alt="Lorem ipsum dolor">
+          <img src="assets/img/icon-fis.png" alt="Lorem ipsum dolor">
+        </span>
+        <span>SecurityWanka</span>
+      </a>
+      <nav class="barra__enlaces" aria-label="Principal">
+        <a class="barra__enlace" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span class="barra__texto">Panel</span></a>
+        <a class="barra__enlace" href="estado.html"><i data-lucide="activity"></i><span class="barra__texto">Estado</span></a>
+        <button class="boton boton--suave boton--icono tema-toggle" type="button" data-tema-toggle aria-label="Cambiar tema">
+          <i data-lucide="moon" class="icono-luna"></i>
+          <i data-lucide="sun" class="icono-sol"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor pagina">
+    <section><h1>Estado de los servicios</h1><p class="texto-suave">Respuesta en vivo de cada endpoint /health/.</p></section>
+    <section class="servicios">
+      <article class="tarjeta servicio" id="auth">
+        <h3><span class="punto"></span> auth-service</h3>
+        <p class="servicio__estado">Consultando</p>
+        <pre class="servicio__cuerpo texto-mono"></pre>
+      </article>
+      <article class="tarjeta servicio" id="catalogo">
+        <h3><span class="punto"></span> catalog-service</h3>
+        <p class="servicio__estado">Consultando</p>
+        <pre class="servicio__cuerpo texto-mono"></pre>
+      </article>
+    </section>
+    <div><button class="boton boton--borde" type="button" id="actualizar"><i data-lucide="refresh-cw"></i><span>Actualizar</span></button></div>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <p>Universidad Nacional del Centro del Perú · Facultad de Ingeniería de Sistemas · IS093A</p>
+      <p>SecurityWanka · Semana 14</p>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/estado.js"></script>
+</body>
+</html>
