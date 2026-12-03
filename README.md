@@ -44,3 +44,18 @@ kubectl apply -f k8s/
 kubectl get pods,svc,ingress
 kubectl scale deployment auth-deploy catalog-deploy --replicas=3
 ```
+
+## Matriz de comunicación
+
+| Origen y destino | Método y endpoint | Cabeceras | Timeout | Reintentos |
+|---|---|---|---|---|
+| Cliente a auth | POST /api/login/ | X-Request-ID | 3 s | Front: 2 ante 5xx o red. Script: 3 intentos ante 429, 503 o red |
+| Cliente a catálogo | GET /api/vulnerabilidades/ y /{id}/ | Authorization, X-Request-ID | 3 s | Igual que el anterior |
+| Front a catálogo | PATCH /api/vulnerabilidades/{id}/ | Authorization, X-Request-ID | 3 s | 2 ante 5xx o red |
+| Catálogo a auth | GET /health/ | X-Request-ID | 0.8 s | Sin reintentos, resultado en caché 5 s |
+| Kubernetes a servicios | GET /health/ | Host: localhost | 5 s | Según readinessProbe |
+| Monitoreo a servicios | GET /metrics | Ninguna | No aplica | No aplica |
+
+Códigos: 401 token ausente o vencido, 403 token inválido, 429 límite con Retry-After, 503 dependencia caída.
+
+Límites: 10 intentos de login por minuto por origen y 120 peticiones por minuto por usuario en el catálogo. El contador vive en la memoria de cada proceso, no es global entre réplicas.
