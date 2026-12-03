@@ -70,3 +70,17 @@ Kubernetes envía tráfico apenas arranca el contenedor, aunque Django o la base
 
 ### ¿Cómo escala Kubernetes sin downtime?
 El Deployment crea réplicas nuevas y el Service solo les envía tráfico cuando pasan la readinessProbe. En actualizaciones usamos maxSurge 1 y maxUnavailable 0, de modo que no se retira un pod antes de tener su reemplazo listo.
+
+## Evidencias
+
+### kubectl get pods, svc e ingress
+![Pods, servicios e ingress](docs/capturas/33-pods-svc-ingress.png)
+
+### Logs de contenedores
+![Logs](docs/capturas/22-logs.png)
+
+### Escalado a 3 réplicas
+![Escalado](docs/capturas/32-escalado-3-replicas.png)
+
+### Respuesta JWT válida
+![JWT](docs/capturas/25-jwt-catalogo.png)
